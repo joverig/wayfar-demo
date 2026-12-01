@@ -7,18 +7,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#a8322a">
   <meta name="description" content="El plan día a día del viaje a Sofía y Plovdiv (4-8 de diciembre), con mapa y narración de cada parada y cada camino.">
-  <title>Itinerario · Sofía en 5 días</title>
+  <title data-viaje="itin-titulo">Itinerario · Sofía 4-8 dic</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&family=Inter:wght@400;500;600;700&display=swap">
   <script>
     (function () {
-      var VERSION = '?v=202612010128'.slice(3);
+      var VERSION = '?v=202612011110'.slice(3);   // publicar.bat actualiza este número con los ?v=
       if (location.protocol.indexOf('http') !== 0) return;
       fetch('../version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
         v = (v || '').trim();
-        if (v && v !== VERSION && sessionStorage.getItem('wayfar-demo-recargado') !== v) {
-          try { sessionStorage.setItem('wayfar-demo-recargado', v); } catch (e) {}
+        if (v && v !== VERSION && sessionStorage.getItem('recargado') !== v) {
+          try { sessionStorage.setItem('recargado', v); } catch (e) {}
           location.replace(location.pathname + '?v=' + v + location.hash);
         }
       }).catch(function () {});
@@ -29,15 +29,17 @@
   <script>
     if (!window.ol) document.write('<script src="https://cdn.jsdelivr.net/npm/ol@10.5.0/dist/ol.js"><\/script>');
   </script>
-  <link rel="stylesheet" href="../comun/comun.css?v=202612010128">
-  <link rel="stylesheet" href="../explora/css/explora.css?v=202612010128">
-  <link rel="stylesheet" href="css/itinerario.css?v=202612010128">
+  <link rel="stylesheet" href="../comun/comun.css?v=202612011110">
+  <link rel="stylesheet" href="../explora/css/explora.css?v=202612011110">
+  <link rel="stylesheet" href="css/itinerario.css?v=202612011110">
+  <script>/* Pantalla de carga traída de la página anterior: color de fondo desde el primer pintado */(function(){try{var c=JSON.parse(sessionStorage.getItem('wayfar-cortinilla'));if(c&&Date.now()-c.t<8000)document.documentElement.style.background=c.color;}catch(e){}})();</script>
 </head>
 <body>
+  <script>(function(){try{var c=JSON.parse(sessionStorage.getItem('wayfar-cortinilla'));sessionStorage.removeItem('wayfar-cortinilla');if(!c||Date.now()-c.t>8000)return;var d=document.createElement('div');d.id='sofia-llegada';d.className='sofia-cortinilla quieta';d.style.background=c.color;d.innerHTML=c.html;document.body.appendChild(d);}catch(e){}})();</script>
   <div id="mapa"></div>
 
   <header class="cabecera">
-    <h1>Itinerario <span>5 días</span></h1>
+    <h1>Itinerario <span data-viaje="itin-fechas">4-8 dic</span></h1>
   </header>
 
   <div class="botones-mapa">
@@ -102,7 +104,8 @@
     </div>
   </aside>
 
-  <script src="../comun/comun.js?v=202612010128"></script>
-  <script src="js/itinerario.js?v=202612010128"></script>
+  <script src="../comun/viaje.js?v=202612011110"></script>
+  <script src="../comun/comun.js?v=202612011110"></script>
+  <script src="js/itinerario.js?v=202612011110"></script>
 </body>
 </html>

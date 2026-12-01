@@ -1,5 +1,5 @@
 /*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
-/* Itinerario · el plan día a día (5 días): paradas y caminos con narración, mapa del día
+/* Itinerario · el plan día a día (4-8 de diciembre): paradas y caminos con narración, mapa del día
    (Sofía y Plovdiv), lugares visitados compartidos con Explora Sofía (OpenLayers UMD) */
 (function () {
   'use strict';
@@ -318,7 +318,7 @@
     cargarCapasDia(d);
     pintarPestanas();
     $('vista-paso').hidden = true; $('vista-dia').hidden = false;
-    $('d-fecha').textContent = d.titulo;
+    $('d-fecha').textContent = d.titulo + (window.VIAJE ? VIAJE.sufijoDia : ' de diciembre');
 
     $('d-lema').textContent = d.lema;
     const intro = $('d-intro'); intro.innerHTML = '';
@@ -484,7 +484,10 @@
 
   /* ---------- arranque ---------- */
   function diaInicial() {
-    return datos.dias[0];   // demo atemporal: siempre empieza en el día 1
+    if (window.VIAJE && !VIAJE.diaInicialHoy) return datos.dias[0];
+    const hoy = new Date();
+    const iso = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+    return datos.dias.find((d) => d.fecha === iso) || datos.dias[0];
   }
   function irAlHash() {
     const h = decodeURIComponent(location.hash.slice(1));

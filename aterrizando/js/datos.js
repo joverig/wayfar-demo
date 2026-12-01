@@ -1,12 +1,12 @@
 /*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
 /* Aterrizando · datos del viaje (sin nombres ni números de reserva) */
 window.ATERRIZA = {
-  casa: { nombre: 'Tu alojamiento', direccion: 'Barrio de Vazrazhdane, cerca de la plaza Macedonia, 1303 Sofía', coord: [23.31025, 42.69675] },
+  casa: { nombre: 'La casa', direccion: 'ulitsa Sredna Gora 16, 1303 Sofía (barrio de Vazrazhdane)', coord: [23.31025, 42.69675] },
   aeropuerto: { coord: [23.41558, 42.68863] },
   vuelos: [
-    { sentido: 'Ida', codigo: 'FR6410', dia: 'Día 1', sale: '16:50', llega: '21:20', desde: 'Madrid-Barajas (MAD)', hasta: 'Sofía (SOF), Terminal 2',
+    { sentido: 'Ida', codigo: 'FR6410', fecha: '2026-12-04', dia: 'Viernes 4 dic', sale: '16:50', llega: '21:20', desde: 'Madrid-Barajas (MAD)', hasta: 'Sofía (SOF), Terminal 2',
       nota: 'Hora local de Sofía: una hora más que en España.' },
-    { sentido: 'Vuelta', codigo: 'FR6409', dia: 'Día 5', sale: '17:25', llega: '20:10', desde: 'Sofía (SOF), Terminal 2', hasta: 'Madrid-Barajas (MAD)',
+    { sentido: 'Vuelta', codigo: 'FR6409', fecha: '2026-12-08', dia: 'Martes 8 dic', sale: '17:25', llega: '20:10', desde: 'Sofía (SOF), Terminal 2', hasta: 'Madrid-Barajas (MAD)',
       nota: 'Salid hacia el aeropuerto a las 14:30. El alojamiento guarda las maletas después del check-out.' },
   ],
   alojamiento: [
@@ -34,7 +34,7 @@ window.ATERRIZA = {
     { tipo: 'bus', nombre: 'Tranvía · plaza Vazrazhdane', horario: 'Tranvías hacia el centro y el oeste', coord: [23.31438, 42.69740] },
     { tipo: 'bus', nombre: 'Tranvía · plaza Macedonia', horario: 'Tranvías por Aleksandar Stamboliyski', coord: [23.31434, 42.69428] },
   ],
-  /* Gastos previstos por persona (euros). Taxis: precio por coche repartido entre sus ocupantes.
+  /* Gastos previstos por persona (euros). Taxis: precio por coche / 3,5 (dos coches para 7).
      [concepto, mín, máx, nota, opcional] · lo opcional no cuenta en el mínimo del total */
   gastos: [
     { dia: 'Viernes 4', lineas: [

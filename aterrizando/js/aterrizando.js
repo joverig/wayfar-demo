@@ -3,7 +3,8 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const D = window.ATERRIZA;
+  const VJ = window.VIAJE || {};
+  const D = Object.assign({}, window.ATERRIZA, VJ.aterriza || {});
   const TIPOS = { super: ['carro', 'Supermercados', '#5f7a34'], farmacia: ['cruz', 'Farmacias', '#2f7f86'], hospital: ['H', 'Urgencias', '#a8322a'],
     metro: ['M', 'Metro', '#6b4a7e'], bus: ['bus', 'Bus y tranvía', '#2f5d7c'] };
   /* Glifos blancos en SVG (24x24): se leen igual en todos los móviles, a diferencia de los emojis */
@@ -27,9 +28,8 @@
   const gmDir = (modo, o, d) => 'https://www.google.com/maps/dir/?api=1&travelmode=' + modo + (o ? '&origin=' + o[1] + ',' + o[0] : '') + '&destination=' + d[1] + ',' + d[0];
 
   function cuentaAtras() {
-    const salida = new Date(Date.now() + (3 * 24 + 16) * 3600e3), ahora = new Date();   // demo: siempre faltan 3 días y 16 horas
-    const dias = Math.floor((salida - ahora) / 86400000);   // demo: «Faltan 3 días», igual que el portal
-    $('cuenta').textContent = dias > 1 ? 'Faltan ' + dias + ' días para despegar' : dias === 1 ? '¡Mañana despegáis!' : ahora < new Date('2026-12-09') ? '¡Ya estáis en Sofía!' : 'Viaje terminado. ¡Hasta la próxima!';
+    const salida = VJ.despegue ? VJ.despegue() : Date.parse('2026-12-04T15:50:00Z'), ms = salida - Date.now(), dias = Math.floor(ms / 864e5);
+    $('cuenta').textContent = ms > 2 * 864e5 ? 'Faltan ' + dias + ' días para despegar' : ms > 0 ? '¡Ya casi despegáis!' : ms > -4.2 * 864e5 ? '¡Ya estáis en Sofía!' : 'Viaje terminado. ¡Hasta la próxima!';
   }
   function vuelos() {
     const c = $('vuelos');
@@ -126,11 +126,14 @@
     const [lon, lat] = D.casa.coord;
     const base = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FSofia';
     const cont = $('tiempo');
+    if (!cont) return;   // el tiempo se muestra en el portal
     try {
-      // demo atemporal: previsión de ejemplo, sin consultar ningún servicio
-      const j = { daily: { time: ['d1', 'd2', 'd3', 'd4', 'd5'], weather_code: [3, 71, 2, 1, 3], temperature_2m_max: [3, 1, 4, 5, 2],
-        temperature_2m_min: [-3, -5, -4, -2, -1], precipitation_probability_max: [20, 70, 10, 5, 30] } };
-      const titulo = 'Previsión de ejemplo para los cinco días del viaje:';
+      let j = await fetch(base + '&start_date=2026-12-04&end_date=2026-12-08').then((r) => r.json());
+      let titulo = '';
+      if (j.error || !j.daily) { // aún fuera del alcance de la previsión: se muestran los próximos días
+        j = await fetch(base + '&forecast_days=7').then((r) => r.json());
+        titulo = 'Todavía es pronto para la previsión del viaje (se publica unos 16 días antes). Mientras, así están los próximos días en Sofía:';
+      }
       const d = j.daily;
       cont.innerHTML = (titulo ? '<p class="nota">' + titulo + '</p>' : '') + '<p class="leyenda-tiempo">Probabilidad de lluvia o nieve · La barra va de la mínima a la máxima del día</p><ul class="dias-tiempo"></ul>';
       const fila = cont.querySelector('.dias-tiempo');
@@ -139,6 +142,7 @@
       const tMin = Math.min(...d.temperature_2m_min), tMax = Math.max(...d.temperature_2m_max), rango = Math.max(1, tMax - tMin);
       d.time.forEach((t, i) => {
         const [, ico, txt] = wmo(d.weather_code[i]);
+        const f = new Date(t + 'T12:00:00');
         const max = Math.round(d.temperature_2m_max[i]), min = Math.round(d.temperature_2m_min[i]);
         const p = d.precipitation_probability_max[i];
         const nieve = d.weather_code[i] >= 71 && d.weather_code[i] <= 86 && d.weather_code[i] !== 80 && d.weather_code[i] !== 81 && d.weather_code[i] !== 82;
@@ -146,8 +150,8 @@
         li.innerHTML = '<div class="fecha"><span class="dn"></span><b></b></div>' +
           '<div class="cielo"><span class="ico" aria-hidden="true"></span><div><span class="txt"></span><span class="lluvia"></span></div></div>' +
           '<div class="temps"><span class="t-max"></span><span class="barra-t"><i></i></span><span class="t-min"></span></div>';
-        li.querySelector('.dn').textContent = 'Día';
-        li.querySelector('.fecha b').textContent = String(i + 1);
+        li.querySelector('.dn').textContent = NOMBRES[f.getDay()];
+        li.querySelector('.fecha b').textContent = f.getDate() + ' ' + MESES[f.getMonth()];
         li.querySelector('.ico').innerHTML = WayFarIconos.tiempo(d.weather_code[i], 30);
         li.querySelector('.txt').textContent = txt;
         li.querySelector('.lluvia').textContent = p == null ? '' : p < 10 ? 'Sin ' + (nieve ? 'nieve' : 'lluvia') : (nieve ? 'Nieve ' : 'Lluvia ') + p + ' %';
@@ -156,7 +160,7 @@
         const barra = li.querySelector('.barra-t i');
         barra.style.left = ((d.temperature_2m_min[i] - tMin) / rango * 100) + '%';
         barra.style.right = ((tMax - d.temperature_2m_max[i]) / rango * 100) + '%';
-        li.title = 'Día ' + (i + 1) + ': ' + txt + ', máxima ' + max + ' °C y mínima ' + min + ' °C';
+        li.title = NOMBRES[f.getDay()] + ': ' + txt + ', máxima ' + max + ' °C y mínima ' + min + ' °C';
         fila.appendChild(li);
       });
     } catch (e) {
@@ -183,7 +187,7 @@
     const redondo = (n, arriba) => (arriba ? Math.ceil(n / 5) * 5 : Math.floor(n / 5) * 5);
     cont.innerHTML = html +
       '<div class="g-total"><span>Total por persona</span><strong>' + eur(redondo(tMin)) + ' – ' + eur(redondo(tMax, true)) + '</strong>' +
-      '</div>' +
+      (VJ.personas ? '<small>Para los ' + VJ.personas + ': ' + eur(redondo(tMin * VJ.personas)) + ' – ' + eur(redondo(tMax * VJ.personas, true)) + '</small>' : '') + '</div>' +
       '<p class="nota">Lo opcional solo cuenta en la cifra alta. Sin contar Bar Petak ni las compras y caprichos. Precios orientativos: los de las entradas son los publicados; los de comer y beber, lo habitual en cada sitio.</p>';
   }
 
