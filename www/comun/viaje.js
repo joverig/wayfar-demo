@@ -1,20 +1,39 @@
 /*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
-/* Configuración del viaje: TODO lo que distingue la app real de la demo atemporal está aquí.
- * La rama `demo` tiene su propia versión de este archivo y git no la mezcla con la de `main`
- * (ver .gitattributes de la rama demo). El código de diseño es el mismo en las dos ramas. */
+/* Configuración del viaje · VERSIÓN DEMO ATEMPORAL (rama `demo`).
+ * Este archivo NO se mezcla con el de `main` (.gitattributes: merge=ours). Si en main se añade una opción nueva
+ * a viaje.js, añadidla aquí a mano con su valor para la demo. */
 window.VIAJE = {
-  demo: false,
-  prefijo: '',                         // prefijo de las claves de almacenamiento del navegador
-  nombreFijo: null,                    // texto fijo del saludo; null = se pregunta el nombre
-  saludo: 'Hola, ',
-  salida: '2026-12-04T15:50:00Z',      // despegue de la ida (UTC): FR6410, 16:50 en Madrid
-  salidaRelativaHoras: null,           // demo: horas que faltan para despegar al abrir la página
-  diaInicialHoy: true,                 // el itinerario abre en el día de hoy si cae en el viaje
-  sufijoDia: ' de diciembre',          // «Sábado 5» + « de diciembre»
-  personas: 7,                         // para el total del grupo en Gastos (null = no se muestra)
-  tiempo: { inicio: '2026-12-04', fin: '2026-12-08', fijo: null },   // fijo: previsión de ejemplo
-  aterriza: null,                      // sustituye datos de Aterrizamos (casa, vuelos)
-  textos: {}                           // [data-viaje="clave"] → HTML alternativo
+  demo: true,
+  prefijo: 'wayfar-demo-',             // no compartir nombre ni visitados con la app real (mismo dominio)
+  nombreFijo: 'Javier',
+  saludo: 'Hola ',
+  salida: null,
+  salidaRelativaHoras: 3 * 24 + 16 + 14 / 60,   // siempre faltan 3 días y 16 horas al abrir la página
+  diaInicialHoy: false,                // el itinerario abre siempre en el Día 1
+  sufijoDia: '',
+  personas: null,
+  tiempo: { fijo: { time: ['1', '2', '3', '4', '5'], weather_code: [3, 71, 2, 1, 3], temperature_2m_max: [3, 1, 4, 5, 2],
+    temperature_2m_min: [-3, -5, -4, -2, -1], precipitation_probability_max: [20, 70, 10, 5, 30] } },
+  aterriza: {
+    casa: { nombre: 'Tu alojamiento', direccion: 'Barrio de Vazrazhdane, cerca de la plaza Macedonia, 1303 Sofía', coord: [23.31025, 42.69675] },
+    vuelos: [
+      { sentido: 'Ida', codigo: 'FR6410', dia: 'Día 1', sale: '16:50', llega: '21:20', desde: 'Madrid-Barajas (MAD)', hasta: 'Sofía (SOF), Terminal 2',
+        nota: 'Hora local de Sofía: una hora más que en España.' },
+      { sentido: 'Vuelta', codigo: 'FR6409', dia: 'Día 5', sale: '17:25', llega: '20:10', desde: 'Sofía (SOF), Terminal 2', hasta: 'Madrid-Barajas (MAD)',
+        nota: 'Salid hacia el aeropuerto a las 14:30. El alojamiento guarda las maletas después del check-out.' }
+    ]
+  },
+  textos: {
+    destino: 'Sofía · 5 días',
+    'prep-vuelo': '<b>Aeropuerto con dos horas de margen.</b> El vuelo de ida sale el <b>día 1</b> a las 16:50 de la <b>Terminal 1</b> de Madrid-Barajas: estad allí a las 14:50. La vuelta, el <b>día 5</b> a las 17:25 desde la Terminal 2 de Sofía.',
+    'card-itinerario': 'El plan del viaje día a día, cinco días con la excursión a Plovdiv: cada parada y cada camino en el mapa, con horarios, precios y una narración que lo cuenta todo.',
+    dia1: '1', dia2: '2', dia3: '3', dia4: '4', dia5: '5',
+    't-casa': 'Tu alojamiento',
+    traslado: '<b>Lo más práctico:</b> en grupo, con maletas facturadas y aterrizando a las 21:20, lo más cómodo y rápido son los <b>taxis oficiales</b> desde el mostrador de la Terminal 2: unos 20 minutos y 13-14 € por taxi. Si preferís ahorrar, el metro M4 os deja a cinco minutos del alojamiento por 0,80 €.',
+    'nota-gastos': 'Lo que cuesta cada plan del itinerario, <b>por persona</b>. Los restaurantes y bares van en rango. Los taxis, repartidos entre los que vayan en cada coche. No incluye vuelos ni alojamiento.',
+    'itin-titulo': 'Itinerario · Sofía en 5 días',
+    'itin-fechas': '5 días'
+  }
 };
 (function () {
   const V = window.VIAJE;

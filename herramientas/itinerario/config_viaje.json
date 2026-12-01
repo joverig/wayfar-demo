@@ -1,0 +1,36 @@
+{
+ "nombre": "demo atemporal (rama demo)",
+ "titulos": {
+  "vie": "Día 1",
+  "sab": "Día 2",
+  "dom": "Día 3",
+  "lun": "Día 4",
+  "mar": "Día 5"
+ },
+ "reemplazos": [
+  [
+   "La casa: Sredna Gora 16",
+   "Tu alojamiento"
+  ],
+  [
+   "Casa · Sredna Gora 16",
+   "Tu alojamiento"
+  ],
+  [
+   "un apartamento en la calle Sredna Gora, en el barrio de Vazrazhdane, que significa «Renacimiento». La calle toma su nombre de la Sredna Gora, la «montaña del medio», la cordillera del centro de Bulgaria donde estalló en 1876 el Levantamiento de Abril contra el Imperio otomano. Las calles de alrededor llevan nombres de montes y pueblos de aquella historia.",
+   "un apartamento en el barrio de Vazrazhdane, que significa «Renacimiento», a pocos minutos de la plaza Macedonia. Muchas calles de la zona llevan nombres de montes y pueblos del Levantamiento de Abril de 1876 contra el Imperio otomano."
+  ],
+  [
+   "De vuelta en Sredna Gora para recoger",
+   "De vuelta en el alojamiento para recoger"
+  ],
+  [
+   "la Sredna Gora, la misma que da nombre a vuestra calle",
+   "la Sredna Gora, la «montaña del medio», donde estalló el Levantamiento de Abril de 1876"
+  ],
+  [
+   "Sredna Gora 16",
+   "vuestro alojamiento"
+  ]
+ ]
+}

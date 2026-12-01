@@ -1,0 +1,6 @@
+# Rama demo: estos archivos son propios de la demo y no se mezclan con los de main
+www/comun/viaje.js merge=ours
+herramientas/itinerario/config_viaje.json merge=ours
+www/itinerario/datos/itinerario.json merge=ours
+voz/textos/itinerario.json merge=ours
+herramientas/itinerario/itin/*.py merge=ours
