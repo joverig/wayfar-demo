@@ -5,8 +5,8 @@
 window.VIAJE = {
   demo: true,
   prefijo: 'wayfar-demo-',             // no compartir nombre ni visitados con la app real (mismo dominio)
-  nombreFijo: 'Javier',
-  saludo: 'Hola ',
+  nombreFijo: null,                    // la bienvenida pregunta el nombre (antes: saludo fijo «Hola Javier»)
+  saludo: 'Hola, ',
   salida: null,
   salidaRelativaHoras: 3 * 24 + 16 + 14 / 60,   // siempre faltan 3 días y 16 horas al abrir la página
   diaInicialHoy: false,                // el itinerario abre siempre en el Día 1
