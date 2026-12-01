@@ -1,0 +1,121 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
+/* Aterrizando en Sofía · página de llegada con el estilo de papel del portal */
+:root { --papel: #f6f1e7; --tinta: #22262c; --suave: #6b6458; --carmesi: #a8322a; --oro: #b8862b; --turquesa: #2f7f86; --linea: #ddd3c2; --visitado: #5f7a34; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ece5d6; color: var(--tinta); font: 15px/1.5 Inter, "Segoe UI", system-ui, sans-serif; }
+.cab { background: linear-gradient(160deg, #22262c 0%, #3b2f2a 60%, #7a1f19 140%); color: #fff; padding: 22px 18px 30px; }
+.cab-in, main { max-width: 860px; margin: 0 auto; }
+.cab h1 { font: 700 40px/1.05 Fraunces, Georgia, serif; margin: 14px 0 6px; }
+.cab h1 span { font-style: italic; color: #f0c28a; }
+.cab .lema { margin: 0; color: rgba(255,255,255,.82); max-width: 560px; }
+.cuenta { display: inline-block; margin: 12px 0 0; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: 4px 12px; font-weight: 700; font-size: 13.5px; }
+main { padding: 0 12px 40px; margin-top: -16px; }
+.tarjeta { background: var(--papel); border: 1px solid rgba(168,50,42,.12); border-radius: 16px; box-shadow: 0 6px 24px rgba(40,30,20,.12); padding: 18px 18px 16px; margin-bottom: 14px; }
+.tarjeta h2 { font: 700 26px/1.1 Fraunces, Georgia, serif; margin: 0 0 12px; }
+.tarjeta.destacada { border-color: rgba(168,50,42,.35); }
+.nota { color: var(--suave); font-size: 13px; margin: 8px 0 0; }
+.boton { display: inline-flex; align-items: center; background: var(--carmesi); color: #fff; text-decoration: none; border-radius: 18px; padding: 7px 15px; font-weight: 700; font-size: 13.5px; margin-top: 6px; }
+.boton.secundario { background: transparent; color: var(--carmesi); box-shadow: inset 0 0 0 1.5px var(--carmesi); }
+.vuelos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.vuelo { background: #fffaf1; border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; }
+.etq { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; color: var(--carmesi); }
+.horas { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 6px 0; }
+.horas b { display: block; font: 700 28px Fraunces, Georgia, serif; }
+.horas small { color: var(--suave); font-size: 12px; line-height: 1.3; display: block; }
+.horas div:last-child { text-align: right; }
+.avion { color: var(--oro); font-size: 20px; }
+.codigo { margin: 0; font-weight: 700; }
+.recomendacion { background: rgba(168,50,42,.07); border-left: 3px solid var(--carmesi); padding: 9px 12px; border-radius: 0 10px 10px 0; margin: 0 0 12px; }
+.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.opcion { background: #fffaf1; border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; position: relative; }
+.opcion.recomendada { border-color: var(--carmesi); box-shadow: 0 0 0 2px rgba(168,50,42,.12); }
+.opcion h3 { margin: 2px 0 2px; font-size: 16px; }
+.opcion .cifras { margin: 0 0 6px; color: var(--suave); font-size: 13.5px; }
+.opcion .cifras b { color: var(--turquesa); }
+.opcion ul { margin: 0 0 6px; padding-left: 18px; font-size: 13.5px; }
+.direccion { font-weight: 700; margin: 0 0 8px; }
+.datos-casa { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 8px; font-size: 14px; }
+.datos-casa dt { color: var(--suave); font-weight: 700; }
+.datos-casa dd { margin: 0; }
+.filtros { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.filtros button { border: 1px solid var(--linea); background: #fffaf1; border-radius: 14px; padding: 4px 11px; font: 600 12.5px inherit; font-family: inherit; cursor: pointer; color: var(--tinta); }
+.filtros button { display: inline-flex; align-items: center; gap: 5px; }
+.filtros button svg { flex: none; margin-left: -5px; }
+.filtros button.activo { background: var(--carmesi); color: #fff; border-color: var(--carmesi); }
+.mapa-caja { position: relative; height: 340px; border-radius: 12px; overflow: hidden; border: 1px solid var(--linea); }
+#mapa { position: absolute; inset: 0; background: #e9e2d4; }
+.mapa-caja .sofia-botones { top: 76px; left: 8px; }
+.mapa-caja .ol-zoom { top: 8px; left: 8px; }
+.servicios { list-style: none; margin: 10px 0 0; padding: 0; max-height: 360px; overflow-y: auto; }
+.servicios li { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--linea); cursor: pointer; }
+.servicios li.sel { background: rgba(184,134,43,.12); }
+.servicios .ico { width: 28px; height: 28px; display: grid; place-items: center; }
+.servicios .ico svg { display: block; }
+.servicios b { display: block; font-size: 14px; }
+.servicios small { color: var(--suave); font-size: 12px; }
+.servicios .lado { text-align: right; font-size: 12px; }
+.servicios .dist { display: block; color: var(--turquesa); font-weight: 700; white-space: nowrap; }
+.servicios a { color: var(--carmesi); font-weight: 700; text-decoration: none; }
+.dias-tiempo { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.dia-t { display: grid; grid-template-columns: 68px 1fr 80px; align-items: center; gap: 8px; background: #fffaf1; border: 1px solid var(--linea); border-radius: 12px; padding: 10px 12px; }
+.dia-t .fecha { display: flex; flex-direction: column; line-height: 1.15; }
+.dia-t .dn { font-weight: 700; font-size: 14px; }
+.dia-t .fecha b { font-weight: 500; font-size: 13px; color: var(--suave); }
+.dia-t .cielo { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dia-t .cielo .ico { font-size: 28px; line-height: 1; flex: none; }
+.dia-t .cielo div { display: flex; flex-direction: column; min-width: 0; }
+.dia-t .txt { font-weight: 700; font-size: 14px; }
+.dia-t .lluvia { font-size: 12.5px; color: var(--turquesa); }
+.dia-t .temps { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "max max" "barra barra" "min min"; gap: 3px; text-align: right; }
+.dia-t .t-max { grid-area: max; font-weight: 700; font-size: 16px; color: var(--carmesi); }
+.dia-t .t-min { grid-area: min; font-weight: 700; font-size: 14px; color: #2f5d7c; }
+.dia-t .temps small { font-weight: 500; font-size: 11.5px; color: var(--suave); }
+.dia-t .barra-t { grid-area: barra; position: relative; height: 5px; border-radius: 3px; background: #ece4d6; }
+.dia-t .barra-t i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, #2f5d7c, #a8322a); }
+@media (max-width: 380px) { .dia-t { grid-template-columns: 62px 1fr 72px; gap: 6px; padding: 9px 10px; } .dia-t .cielo .ico { font-size: 24px; } }
+.consejos { margin: 0; padding-left: 18px; }
+.consejos li { margin: 4px 0; }
+.cab-nav .portal-volver { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.3); }
+@media (max-width: 600px) { .cab h1 { font-size: 32px; } .tarjeta { padding: 15px 13px; } .datos-casa { grid-template-columns: 1fr; } .datos-casa dd { margin-bottom: 6px; } }
+
+/* Tarjetas plegables: cerradas muestran un resumen; al tocarlas se despliegan */
+details.tarjeta { padding: 0; overflow: hidden; }
+details.tarjeta > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 40px 1fr 28px; gap: 10px; align-items: center;
+  padding: 14px 14px 14px 12px; -webkit-tap-highlight-color: transparent; }
+details.tarjeta > summary::-webkit-details-marker { display: none; }
+details.tarjeta > summary:active { background: rgba(168,50,42,.05); }
+.ico-tarjeta { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: #fffaf1; border: 1px solid var(--linea); }
+.cab-tarjeta h2 { margin: 0; font-size: 22px; line-height: 1.1; }
+.cab-tarjeta small { display: block; color: var(--suave); font-size: 13px; line-height: 1.35; margin-top: 3px; }
+.flecha-tarjeta { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--carmesi); position: relative; transition: transform .25s; }
+.flecha-tarjeta::after { content: ''; position: absolute; left: 8px; top: 7px; width: 8px; height: 8px; border-right: 2px solid var(--carmesi); border-bottom: 2px solid var(--carmesi); transform: rotate(45deg); }
+details[open] > summary .flecha-tarjeta { transform: rotate(180deg); background: rgba(168,50,42,.08); }
+details.tarjeta > .contenido { padding: 0 16px 16px; animation: desplegar .25s ease-out; }
+details[open] > summary { border-bottom: 1px solid var(--linea); margin-bottom: 12px; }
+@keyframes desplegar { from { opacity: 0; transform: translateY(-6px); } }
+.toca { margin: 8px 0 0; color: rgba(255,255,255,.7); font-size: 13px; }
+main { margin-top: -14px; }
+details.tarjeta { margin-bottom: 10px; }
+@media (max-width: 600px) { details.tarjeta > summary { padding: 13px 10px; } .cab-tarjeta h2 { font-size: 20px; } details.tarjeta > .contenido { padding: 0 12px 14px; } }
+.leyenda-tiempo { margin: 0 0 8px; font-size: 12.5px; color: var(--suave); }
+.dia-t .lluvia { white-space: nowrap; }
+
+/* Gastos */
+.g-dia { margin: 0 0 14px; }
+.g-dia h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 4px; padding-bottom: 4px; border-bottom: 2px solid var(--carmesi);
+  font: 700 17px Fraunces, Georgia, serif; color: var(--carmesi); }
+.g-dia .g-sub { font: 700 13.5px Inter, system-ui, sans-serif; color: var(--tinta); white-space: nowrap; }
+.g-dia ul { list-style: none; margin: 0; padding: 0; }
+.g-dia li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--linea); font-size: 14px; }
+.g-dia li:last-child { border-bottom: 0; }
+.g-concepto { display: flex; flex-direction: column; min-width: 0; }
+.g-concepto small { color: var(--suave); font-size: 12px; }
+.g-precio { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.g-total { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; margin: 6px 0 10px; padding: 14px 16px; border-radius: 14px;
+  background: var(--carmesi); color: #fff; }
+.g-total span { font-weight: 700; font-size: 15px; }
+.g-total strong { font: 700 22px Fraunces, Georgia, serif; white-space: nowrap; }
+.g-total small { grid-column: 1 / -1; opacity: .85; font-size: 13px; }
+.g-dia:first-child { margin-top: 12px; }
+.g-opcional { color: #6d5d8a; }
+.g-concepto em { font-style: normal; font-size: 11px; font-weight: 700; color: #5c4d78; background: rgba(139,122,168,.16); border-radius: 999px; padding: 1px 7px; margin-left: 4px; }

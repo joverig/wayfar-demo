@@ -1,0 +1,85 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
+/* Aterrizando · datos del viaje (sin nombres ni números de reserva) */
+window.ATERRIZA = {
+  casa: { nombre: 'Tu alojamiento', direccion: 'Barrio de Vazrazhdane, cerca de la plaza Macedonia, 1303 Sofía', coord: [23.31025, 42.69675] },
+  aeropuerto: { coord: [23.41558, 42.68863] },
+  vuelos: [
+    { sentido: 'Ida', codigo: 'FR6410', dia: 'Día 1', sale: '16:50', llega: '21:20', desde: 'Madrid-Barajas (MAD)', hasta: 'Sofía (SOF), Terminal 2',
+      nota: 'Hora local de Sofía: una hora más que en España.' },
+    { sentido: 'Vuelta', codigo: 'FR6409', dia: 'Día 5', sale: '17:25', llega: '20:10', desde: 'Sofía (SOF), Terminal 2', hasta: 'Madrid-Barajas (MAD)',
+      nota: 'Salid hacia el aeropuerto a las 14:30. El alojamiento guarda las maletas después del check-out.' },
+  ],
+  alojamiento: [
+    ['Entrada', 'De 15:00 a 00:00, autónoma con código digital (os lo envía el alojamiento)'],
+    ['Salida', 'Hasta las 11:00'],
+    ['Maletas', 'Se pueden dejar guardadas el último día hasta la hora de ir al aeropuerto'],
+    ['Metro más cercano', 'Opalchenska (M1 y M4), a unos 5 minutos: la M4 va directa al aeropuerto'],
+  ],
+  // Servicios cercanos (datos de OpenStreetMap, noviembre de 2026)
+  servicios: [
+    { tipo: 'super', nombre: 'Lidl', horario: 'L-S 7:30-21:30 · D 8:00-21:00', coord: [23.30965, 42.69555] },
+    { tipo: 'super', nombre: 'Billa', horario: 'Todos los días 8:00-22:00', coord: [23.30879, 42.69809] },
+    { tipo: 'super', nombre: 'ProMarket', horario: 'Todos los días 7:00-22:00', coord: [23.31268, 42.69371] },
+    { tipo: 'super', nombre: 'Dar', horario: 'Todos los días 8:00-22:00', coord: [23.31143, 42.69468] },
+    { tipo: 'super', nombre: 'Non Stop My Shop (tienda 24 h)', horario: 'Abierta 24 horas', coord: [23.31607, 42.69927] },
+    { tipo: 'farmacia', nombre: 'Farmacia 24 h junto al metro Opalchenska', horario: 'Abierta 24 horas', coord: [23.31001, 42.69833] },
+    { tipo: 'farmacia', nombre: 'Nove Farm', horario: 'Abierta 24 horas', coord: [23.30681, 42.69917] },
+    { tipo: 'farmacia', nombre: 'Betty', horario: 'L-V 8:00-20:30 · S-D 9:00-20:00', coord: [23.31026, 42.69830] },
+    { tipo: 'farmacia', nombre: 'SOpharmacy', horario: 'Todos los días 10:00-21:00', coord: [23.30809, 42.69853] },
+    { tipo: 'hospital', nombre: 'Hospital Pirogov (urgencias)', horario: 'Urgencias 24 horas · el gran hospital de emergencias de Bulgaria', coord: [23.30737, 42.69009] },
+    { tipo: 'hospital', nombre: 'Academia Médica Militar (urgencias)', horario: 'Urgencias 24 horas', coord: [23.30373, 42.68435] },
+    { tipo: 'metro', nombre: 'Metro Opalchenska (M1 · M4)', horario: 'Aprox. 5:00-24:00 · M4 directo al aeropuerto', coord: [23.31120, 42.69970] },
+    { tipo: 'metro', nombre: 'Metro Serdika (M1 · M2 · M4)', horario: 'Centro histórico · enlace con la M2 (NDK, Lavov Most)', coord: [23.32035, 42.69803] },
+    { tipo: 'bus', nombre: 'Parada de autobús «Metrostantsia Opalchenska»', horario: 'Autobuses urbanos', coord: [23.31004, 42.69904] },
+    { tipo: 'bus', nombre: 'Tranvía · plaza Vazrazhdane', horario: 'Tranvías hacia el centro y el oeste', coord: [23.31438, 42.69740] },
+    { tipo: 'bus', nombre: 'Tranvía · plaza Macedonia', horario: 'Tranvías por Aleksandar Stamboliyski', coord: [23.31434, 42.69428] },
+  ],
+  /* Gastos previstos por persona (euros). Taxis: precio por coche repartido entre sus ocupantes.
+     [concepto, mín, máx, nota, opcional] · lo opcional no cuenta en el mínimo del total */
+  gastos: [
+    { dia: 'Viernes 4', lineas: [
+      ['Taxi del aeropuerto a casa', 3.7, 4, '13-14 € por coche'],
+      ['Taxi al restaurante', 1.5, 2, '5-7 € por coche'],
+      ['Cena en Lavelé Garden', 15, 25, 'Reservado a las 23:00'],
+      ['Copa en Hambara', 3, 9, 'Solo efectivo', true] ] },
+    { dia: 'Sábado 5', lineas: [
+      ['Propina del Free Sofia Tour', 5, 10],
+      ['Cripta de Alejandro Nevski', 10, 10],
+      ['Comida en Izbata Tavern', 15, 25, 'Conviene reservar'],
+      ['Taxi de Izbata a casa', 1.5, 2, '5-7 € por coche'],
+      ['Mercado navideño alemán', 3, 8, 'Vino caliente y algo de picar'],
+      ['Taxi al restaurante', 1.5, 2, '5-7 € por coche'],
+      ['Cena en Hadjidraganovite Kashti', 20, 30, 'Reservado a las 19:30'],
+      ['Taxi a Tsar Shishman', 1.5, 2, '5-7 € por coche'],
+      ['Cóctel por Tsar Shishman', 7, 14] ] },
+    { dia: 'Domingo 6 · Plovdiv', lineas: [
+      ['Taxi a la estación de autobuses', 1.5, 2, '5-7 € por coche'],
+      ['Autobús Sofía → Plovdiv', 11, 11],
+      ['Taxi de la estación al casco antiguo', 1.5, 2, '5-7 € por coche'],
+      ['Casas-museo del casco antiguo', 3.58, 3.58],
+      ['Teatro Romano', 3.58, 3.58],
+      ['Comida en Kapana', 12, 18],
+      ['Gran Basílica del Obispo', 7.57, 7.57],
+      ['Taxi a la estación', 1, 1.5, '3-5 € por coche'],
+      ['Autobús Plovdiv → Sofía', 11, 11],
+      ['Taxi de la estación a casa', 1.5, 2, '5-7 € por coche'],
+      ['Taxis al Sense y de vuelta', 3, 4, '5-7 € por coche y trayecto'],
+      ['Cena de tapas en Sense Rooftop Bar', 20, 35, 'Reservado a las 21:30'] ] },
+    { dia: 'Lunes 7', lineas: [
+      ['Taxi al Museo de las Ilusiones', 1.5, 2, '5-7 € por coche'],
+      ['Museo de las Ilusiones', 17, 17, 'Entrada comprada online'],
+      ['Taxi al Puente de las Águilas', 1.5, 2, '5-7 € por coche'],
+      ['Comida en Manastirska Magernitsa', 15, 25, 'Reservado a las 13:30'],
+      ['Taxi del restaurante a casa', 1.5, 2, '5-7 € por coche'],
+      ['Taxi de casa al NDK', 1.5, 2, '5-7 € por coche'],
+      ['Pista de hielo con patines', 5, 8, 'Solo quien patine', true],
+      ['Merienda en el Christmas Fest', 3, 8],
+      ['Taxis a Pod Lipite y de vuelta', 3.4, 4.6, '6-8 € por coche y trayecto'],
+      ['Cena en Pod Lipite', 10, 25, 'Reservado a las 20:00'] ] },
+    { dia: 'Martes 8', lineas: [
+      ['Desayuno: banitsa y boza', 5, 10],
+      ['Museo de Historia de Sofía (Baños Minerales)', 3, 5],
+      ['Comida rápida en el Zhenski Pazar', 5, 10],
+      ['Taxi de casa al aeropuerto', 3.7, 4, '13-14 € por coche'] ] },
+  ],
+};

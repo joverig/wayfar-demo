@@ -1,0 +1,106 @@
+/*! WayFar · © 2026 joverig. Todos los derechos reservados. Prohibida su copia, modificación o reutilización sin autorización escrita. */
+/* Itinerario: se apoya en el estilo de Explora y añade días, pasos y modos de transporte */
+.dias { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+.dias button { border: 1px solid var(--linea); background: #fffaf1; border-radius: 12px; padding: 5px 0 6px; cursor: pointer; font-family: inherit; color: var(--tinta); line-height: 1.1; }
+.dias button small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--suave); }
+.dias button b { font: 700 20px Fraunces, Georgia, serif; }
+.dias button.activo { background: var(--carmesi); border-color: var(--carmesi); color: #fff; }
+.dias button.activo small { color: rgba(255,255,255,.8); }
+#vista-dia h2, #vista-paso h2 { font: 700 27px/1.1 Fraunces, Georgia, serif; margin: 8px 0 4px; }
+.zona { display: inline-flex; border: 1px solid var(--linea); border-radius: 16px; overflow: hidden; margin: 4px 0 6px; }
+.zona button { border: 0; background: #fffaf1; padding: 5px 12px; font: 600 12.5px inherit; font-family: inherit; cursor: pointer; color: var(--tinta); }
+.zona button.activo { background: var(--turquesa); color: #fff; }
+.pasos-tit { font: 700 19px Fraunces, Georgia, serif; margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid var(--linea); }
+.pasos { list-style: none; margin: 0; padding: 0; position: relative; }
+.pasos li { cursor: pointer; }
+/* Etiqueta «Ver ›»: deja claro que cada parada y camino abre su ficha */
+.pasos li .ver { justify-self: end; font-size: 12px; font-weight: 700; color: var(--carmesi); background: #fff; border: 1.5px solid rgba(168,50,42,.35);
+  border-radius: 999px; padding: 3px 9px; white-space: nowrap; transition: background .15s, color .15s; }
+.pasos li.tramo .ver { font-size: 11px; padding: 2px 7px; color: var(--suave); border-color: var(--linea, #ddd3c2); }
+.pasos li:hover .ver, .pasos li:active .ver { background: var(--carmesi); color: #fff; border-color: var(--carmesi); }
+.pasos li.parada { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 8px 4px; border-radius: 10px; }
+.pasos li.parada:hover, .pasos li.tramo:hover { background: rgba(168, 50, 42, .06); }
+.pasos li.parada b { display: block; font-size: 14.5px; line-height: 1.25; }
+.pasos li.parada small { color: var(--suave); font-size: 12px; }
+.pasos li.parada .hora { display: block; font-size: 11.5px; font-weight: 700; color: var(--carmesi); letter-spacing: .3px; }
+.pasos li.parada .num { width: 28px; height: 28px; font-size: 12.5px; }
+.pasos li.logistica .num { background: var(--turquesa); }
+.pasos li.hecho .num { background: var(--visitado); }
+.pasos li.tramo { display: grid; grid-template-columns: 30px 1fr auto auto; gap: 8px; align-items: center; padding: 3px 4px; margin-left: 0; font-size: 12.5px; color: var(--suave); border-radius: 8px; }
+.pasos li.tramo .ico { justify-self: center; width: 22px; text-align: center; font-size: 13px; position: relative; }
+.pasos li.tramo .ico::before, .pasos li.tramo .ico::after { content: ''; position: absolute; left: 50%; width: 0; height: 7px; border-left: 2px dotted #b9a98f; }
+.pasos li.tramo .ico::before { bottom: 100%; } .pasos li.tramo .ico::after { top: 100%; }
+.pasos li.tramo .t { font-weight: 600; color: var(--turquesa); white-space: nowrap; }
+.pasos li.modo-taxi .t { color: #5c6f8a; } .pasos li.modo-metro .t { color: #6b4a7e; } .pasos li.modo-bus .t { color: #2f5d7c; }
+.sub { margin: 0 0 8px; color: var(--suave); font-size: 14px; font-weight: 600; }
+.precio-paso { display: inline-block; margin: 0 0 8px; background: rgba(95,122,52,.12); color: #46602a; border-radius: 12px; padding: 4px 10px; font-size: 13px; font-weight: 700; }
+.alternativa { margin: 0 0 8px; font-size: 13.5px; color: var(--suave); font-style: italic; }
+.datos-paso { margin: 4px 0 12px; padding: 10px 12px 10px 28px; background: #fffaf1; border: 1px solid var(--linea); border-radius: 10px; font-size: 13.5px; line-height: 1.5; }
+.acciones-rest { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.llevame { display: inline-flex; align-items: center; gap: 6px; background: var(--carmesi); color: #fff; text-decoration: none; border-radius: 18px; padding: 8px 16px; font-weight: 600; font-size: 14px; }
+.ver-google { display: inline-flex; align-items: center; border: 1.5px solid var(--carmesi); color: var(--carmesi); text-decoration: none; border-radius: 18px; padding: 7px 14px; font-weight: 600; font-size: 13.5px; }
+.anterior-siguiente { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 6px; padding-top: 12px; border-top: 1px solid var(--linea); }
+.paso-nav { border: 1px solid var(--linea); background: #fffaf1; border-radius: 12px; padding: 8px 10px; font: 600 12.5px inherit; font-family: inherit; cursor: pointer; text-align: left; color: var(--tinta); line-height: 1.3; }
+.paso-nav.sig { text-align: right; grid-column: 2; }
+.paso-nav:hover { border-color: var(--carmesi); color: var(--carmesi); }
+.nota-fuentes { color: var(--suave); font-size: 12px; line-height: 1.45; margin-top: 14px; }
+@media (max-width: 760px) {
+  #vista-dia h2, #vista-paso h2 { font-size: 23px; }
+  body:not(.historia-abierta) #d-intro p:not(:first-child) { display: none; }
+  body:not(.historia-abierta) #d-intro p:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+}
+
+/* Anterior / siguiente arriba: segunda fila de la barra fija de la ficha */
+#vista-paso .ruta-barra { flex-wrap: wrap; row-gap: 8px; }
+#vista-paso .volver-lista { margin-bottom: 0; }
+.nav-pasos { order: 3; flex: 1 0 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.paso-flecha { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 38px; padding: 0 12px 0 8px;
+  border-radius: 19px; border: 1.5px solid var(--carmesi); background: #fffaf1; color: var(--carmesi); font: 700 13.5px inherit; font-family: inherit; cursor: pointer; }
+.paso-flecha.sig { padding: 0 8px 0 12px; }
+.paso-flecha svg { width: 20px; height: 20px; flex: none; }
+.paso-flecha:disabled { opacity: .3; cursor: default; }
+.paso-flecha:not(:disabled):active { background: var(--carmesi); color: #fff; }
+.paso-cuenta { min-width: 42px; text-align: center; font-size: 12px; font-weight: 700; color: var(--suave); letter-spacing: .5px; }
+/* Escuchar junto a los minutos, a la vista sin desplazar */
+.fila-escuchar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 2px 0 6px; }
+.fila-escuchar .ruta-cifras { margin: 0; }
+.fila-escuchar .narrador { margin: 0; }
+.btn-pedir { display: inline-flex; align-items: center; gap: 7px; margin: 2px 0 12px; padding: 9px 16px; border-radius: 999px;
+  background: #fffaf1; color: var(--carmesi, #a8322a); border: 2px solid var(--carmesi, #a8322a); font-weight: 700; font-size: 15px; text-decoration: none; margin-right: 8px; }
+.btn-pedir[hidden] { display: none; }
+.btn-pedir:active { transform: scale(.97); }
+.btn-explora { color: #5f7a34; border-color: #5f7a34; }
+
+/* Comidas, opcionales, reservas y avisos */
+.pasos li.comida .num { background: none; width: 30px; height: 30px; }
+.pasos li.comida .num svg { display: block; }
+.pasos li.comida .hora { color: #8a6418; }
+.pasos li.opcional .num { background: #8b7aa8; outline: 2px dashed #8b7aa8; outline-offset: 2px; }
+.pasos li.opcional b, .pasos li.opcional .hora { color: #6d5d8a; }
+.pasos li.descanso b { font-weight: 600; color: var(--suave); }
+.marcas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.marcas:empty { display: none; }
+.marcas-ficha { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 10px; }
+.marca { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.marcas-ficha .marca { font-size: 12.5px; padding: 3px 10px; }
+.marca.m-reservado { background: rgba(95,122,52,.14); color: #44591f; }
+.marca.m-comida { background: rgba(184,134,43,.16); color: #7a5512; }
+.marca.m-opcional { background: rgba(139,122,168,.16); color: #5c4d78; }
+.marca.m-aviso { background: rgba(214,120,20,.16); color: #9a4f00; }
+.aviso-paso { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #fff3e0; border: 1px solid #f0c48a; color: #7a3f00; font-size: 14px; line-height: 1.4; }
+.aviso-paso::before { content: '⚠ '; font-weight: 700; }
+.calle-paso { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(184,134,43,.10); border: 1px dashed rgba(184,134,43,.6); font-size: 14px; line-height: 1.4; }
+.calle-paso b { display: block; font-size: 12px; letter-spacing: .4px; text-transform: uppercase; color: #8a6418; margin-bottom: 2px; }
+.pasos li.tramo .t { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
+.pasos li.tramo .t b { font-size: 12.5px; color: var(--tinta); font-weight: 700; }
+.pasos li.tramo .t small { font-size: 11.5px; font-weight: 600; }
+.pasos li.tramo.opcional .txt, .pasos li.tramo.opcional .t b { color: #6d5d8a; }
+/* Paradas del free tour en la ficha del recorrido */
+.tour-paradas { margin: 14px 0 6px; padding: 12px 14px 10px; border-radius: 12px; background: #fdf1e7; border: 1px solid #f0c9a8; }
+.tour-paradas h3 { margin: 0 0 8px; font-size: 14px; color: #8a3a0c; }
+.tour-paradas ol { margin: 0; padding-left: 26px; display: grid; gap: 3px; font-size: 14px; }
+.tour-paradas li::marker { color: #d9661f; font-weight: 700; }
+.tour-paradas li.activa { background: #f7d7bd; border-radius: 6px; margin-left: -6px; padding-left: 6px; font-weight: 700; }
+.tour-paradas a { color: inherit; text-decoration: underline; text-decoration-color: #e2a678; text-underline-offset: 2px; }
+.tour-paradas .nota-tour { margin: 8px 0 0; font-size: 12.5px; color: #7a5a44; }
+#p-min { white-space: nowrap; }
