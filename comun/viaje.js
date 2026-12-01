@@ -12,6 +12,7 @@ window.VIAJE = {
   diaInicialHoy: false,                // el itinerario abre siempre en el Día 1
   sufijoDia: '',
   personas: null,
+  registro: 'https://script.google.com/macros/s/AKfycbyLLrlcPudFnKTtUbtzpXds8oCTJ-65Ldrc2ATxFBOWwyOhfVZMGGgy4X8qqniFzQJtRA/exec',   // misma hoja que la app real; las filas llegan con entorno = demo
   tiempo: { fijo: { time: ['1', '2', '3', '4', '5'], weather_code: [3, 71, 2, 1, 3], temperature_2m_max: [3, 1, 4, 5, 2],
     temperature_2m_min: [-3, -5, -4, -2, -1], precipitation_probability_max: [20, 70, 10, 5, 30] } },
   aterriza: {
